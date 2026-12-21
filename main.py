@@ -1,18 +1,22 @@
-import os
+from pathlib import Path
 
-LINE = (
-    "I pushed it off at 6:12 while you were filming Biscuit, "
-    "so he has an alibi, you owe him an apology, "
-    "and the windowsill is mine."
-)
+EXCUSE_PARTS = [
+    "I pushed it off at 6:12 while you were filming Biscuit,",
+    "so he has an alibi, you owe him an apology,",
+    "and the windowsill is mine.",
+]
 
 
-def main():
-    # One line, cat voice, not sorry: the dog takes the blame beat.
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(LINE.strip() + "\n")
+def render_excuse():
+    # Timestamp first, apology second, territory last.
+    return " ".join(part.strip() for part in EXCUSE_PARTS)
+
+
+def write_entry():
+    target = Path("/output/entry.txt")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(render_excuse() + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()
